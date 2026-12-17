@@ -1,0 +1,248 @@
+/**
+ * autumn coffeehouse — rofi theme
+ * honey -> cinnamon -> mulled plum on espresso
+ *
+ * espresso     #1b120e      oat foam    #f2e3d0
+ * roast        #241710      milk-tea    #c9a98c
+ * crema        #3a2519      honey       #f0b24a
+ * cinnamon     #c2542b      cranberry   #8c3b58
+ * moss         #7c8c5a
+ */
+
+* {
+    /* palette */
+    espresso:  rgba ( 27,  18,  14,  100 % );
+    roast:     rgba ( 36,  23,  16,  100 % );
+    crema:     rgba ( 58,  37,  25,  100 % );
+    oat:       rgba ( 242, 227, 208, 100 % );
+    milktea:   rgba ( 201, 169, 140, 100 % );
+    honey:     rgba ( 240, 178, 74,  100 % );
+    cinnamon:  rgba ( 194, 84,  43,  100 % );
+    cranberry: rgba ( 140, 59,  88,  100 % );
+    moss:      rgba ( 124, 140, 90,  100 % );
+
+    /* semantic roles */
+    background:                  rgba ( 27, 18, 14, 94 % );
+    foreground:                  var(oat);
+    lightbg:                     var(crema);
+    lightfg:                     var(milktea);
+    red:                         var(cinnamon);
+    blue:                        var(moss);
+
+    background-color:            transparent;
+    border-color:                var(crema);
+    separatorcolor:              var(crema);
+    spacing:                     2;
+
+    normal-background:           transparent;
+    normal-foreground:           var(oat);
+    alternate-normal-background:  rgba ( 58, 37, 25, 26 % );
+    alternate-normal-foreground: var(oat);
+    selected-normal-background:  var(honey);
+    selected-normal-foreground:  var(espresso);
+
+    active-background:           transparent;
+    active-foreground:           var(moss);
+    alternate-active-background:  rgba ( 58, 37, 25, 26 % );
+    alternate-active-foreground: var(moss);
+    selected-active-background:  var(moss);
+    selected-active-foreground:  var(espresso);
+
+    urgent-background:           transparent;
+    urgent-foreground:           var(cranberry);
+    alternate-urgent-background:  rgba ( 58, 37, 25, 26 % );
+    alternate-urgent-foreground: var(cranberry);
+    selected-urgent-background:  var(cranberry);
+    selected-urgent-foreground:  var(oat);
+}
+
+window {
+    width:            640px;
+    padding:          18px;
+    border:           2px;
+    border-radius:    16px;
+    border-color:     var(cinnamon);
+    background-color: var(background);
+    children:         [ "mainbox" ];
+}
+
+mainbox {
+    padding:  0;
+    border:   0;
+    spacing:  14px;
+    children: [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    padding:          10px 14px;
+    spacing:          8px;
+    border:           0;
+    border-radius:    12px;
+    background-color: var(crema);
+    text-color:       var(oat);
+    children:         [ "prompt", "entry", "num-filtered-rows", "textbox-num-sep", "num-rows", "case-indicator" ];
+}
+
+prompt {
+    spacing:    0;
+    padding:    0px 8px 0px 0px;
+    text-color: var(honey);
+}
+
+textbox-prompt-colon {
+    margin:     0px 0.3000em 0.0000em 0.0000em;
+    expand:     false;
+    str:        "";
+    text-color: inherit;
+}
+
+entry {
+    spacing:           0;
+    cursor:            text;
+    text-color:        var(oat);
+    placeholder:       "pour something over…";
+    placeholder-color: var(milktea);
+}
+
+case-indicator {
+    spacing:    0;
+    text-color: var(milktea);
+}
+
+overlay {
+    padding:          0px 0.4000em;
+    margin:           0px 0.2000em;
+    border-radius:    6px;
+    background-color: var(honey);
+    text-color:       var(espresso);
+}
+
+num-filtered-rows {
+    expand:     false;
+    text-color: var(milktea);
+}
+
+num-rows {
+    expand:     false;
+    text-color: var(milktea);
+}
+
+textbox-num-sep {
+    expand:     false;
+    str:        "/";
+    text-color: var(milktea);
+}
+
+message {
+    padding:          10px 14px;
+    border:           0;
+    border-radius:    10px;
+    background-color: var(crema);
+    text-color:       var(milktea);
+}
+
+textbox {
+    text-color: var(foreground);
+}
+
+listview {
+    padding:      0;
+    spacing:      4px;
+    border:       0;
+    lines:        9;
+    columns:      1;
+    fixed-height: false;
+    scrollbar:    true;
+    cycle:        true;
+    dynamic:      true;
+}
+
+scrollbar {
+    width:        4px;
+    padding:      0;
+    margin:       0px 0px 0px 8px;
+    border:       0;
+    border-radius: 4px;
+    handle-width: 4px;
+    handle-color: var(cinnamon);
+    background-color: rgba ( 58, 37, 25, 60 % );
+}
+
+element {
+    padding:       9px 12px;
+    spacing:       10px;
+    border:        0;
+    border-radius: 10px;
+    cursor:        pointer;
+}
+
+element normal.normal {
+    background-color: var(normal-background);
+    text-color:       var(normal-foreground);
+}
+element normal.urgent {
+    background-color: var(urgent-background);
+    text-color:       var(urgent-foreground);
+}
+element normal.active {
+    background-color: var(active-background);
+    text-color:       var(active-foreground);
+}
+element selected.normal {
+    background-color: var(selected-normal-background);
+    text-color:       var(selected-normal-foreground);
+}
+element selected.urgent {
+    background-color: var(selected-urgent-background);
+    text-color:       var(selected-urgent-foreground);
+}
+element selected.active {
+    background-color: var(selected-active-background);
+    text-color:       var(selected-active-foreground);
+}
+element alternate.normal {
+    background-color: var(alternate-normal-background);
+    text-color:       var(alternate-normal-foreground);
+}
+element alternate.urgent {
+    background-color: var(alternate-urgent-background);
+    text-color:       var(alternate-urgent-foreground);
+}
+element alternate.active {
+    background-color: var(alternate-active-background);
+    text-color:       var(alternate-active-foreground);
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    highlight:        bold #f0b24a;
+    cursor:           inherit;
+    vertical-align:   0.5;
+}
+
+element-icon {
+    background-color: transparent;
+    size:             1.2000em;
+    text-color:       inherit;
+    cursor:           inherit;
+}
+
+sidebar {
+    border:       2px dash 0px 0px;
+    border-color: var(separatorcolor);
+    spacing:      8px;
+}
+
+button {
+    padding:       8px 12px;
+    spacing:       0;
+    cursor:        pointer;
+    border-radius: 10px;
+    text-color:    var(milktea);
+}
+
+button selected {
+    background-color: var(crema);
+    text-color:       var(honey);
+}

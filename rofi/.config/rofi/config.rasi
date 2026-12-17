@@ -1,0 +1,37 @@
+/**
+ * autumn coffeehouse — rofi config
+ * (the full commented default dump is still in uploads/config.rasi)
+ */
+
+configuration {
+    modes:                "drun,run,window";
+    font:                 "JetBrains Mono 11";
+    show-icons:           true;
+    icon-theme:           "Papirus-Dark";
+    display-drun:         "brew";
+    display-run:          "pour";
+    display-window:       "cups";
+    drun-display-format:  "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
+    location:             0;
+    cycle:                true;
+    hover-select:         true;
+    me-select-entry:      "";
+    me-accept-entry:      "MousePrimary";
+    case-smart:           true;
+    sort:                 true;
+    sorting-method:       "fzf";
+    matching:             "fuzzy";
+    click-to-exit:        true;
+
+    timeout {
+        action: "kb-cancel";
+        delay:  0;
+    }
+
+    filebrowser {
+        directories-first: true;
+        sorting-method:    "name";
+    }
+}
+
+@theme "theme"

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Restaura o setup num Arch recém-instalado (archinstall mínimo + git).
+# Uso: git clone https://github.com/Yoguti/hyprland-config.git ~/dotfiles && ~/dotfiles/install.sh
+set -euo pipefail
+cd "$(dirname "$0")"
+
+# 1. Pacotes oficiais (ignora os que não existem mais no repositório)
+sudo pacman -Syu --needed --noconfirm stow base-devel git
+comm -12 <(sort pkglist.txt) <(pacman -Slq | sort) | sudo pacman -S --needed --noconfirm -
+
+# 2. yay + pacotes do AUR
+if ! command -v yay >/dev/null; then
+  tmp=$(mktemp -d)
+  git clone https://aur.archlinux.org/yay-bin.git "$tmp/yay-bin"
+  (cd "$tmp/yay-bin" && makepkg -si --noconfirm)
+fi
+yay -S --needed --noconfirm - < pkglist-aur.txt || echo "Alguns pacotes do AUR falharam; veja acima."
+
+# 3. Configs: cria links simbólicos em ~/.config apontando para este repositório
+for app in hypr waybar kitty rofi; do
+  if [ -e "$HOME/.config/$app" ] && [ ! -L "$HOME/.config/$app" ]; then
+    mv "$HOME/.config/$app" "$HOME/.config/$app.orig.$(date +%s)"
+  fi
+  stow --target="$HOME" "$app"
+done
+
+mkdir -p ~/Pictures/Screenshots ~/Pictures/Wallpapers
+echo "Pronto. Coloque seus wallpapers em ~/Pictures/Wallpapers e reinicie a sessão."

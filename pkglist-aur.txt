@@ -1,0 +1,16 @@
+flaresolverr-bin
+google-chrome
+grimblast-git
+hyprcap
+input-remapper-git
+logmein-hamachi
+minecraft-launcher
+mullvad-browser-bin
+nvidia-550xx-dkms
+nvidia-550xx-utils
+prowlarr-bin
+pureref
+spotify
+visual-studio-code-bin
+wacomtablet
+yay
