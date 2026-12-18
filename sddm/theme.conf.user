@@ -1,0 +1,34 @@
+# Sobrescreve o theme.conf do Sugar Candy (o SDDM lê este arquivo por cima).
+# Edite aqui e rode: sudo ~/dotfiles/sddm/apply.sh
+# Todas as opções: /usr/share/sddm/themes/sugar-candy/theme.conf
+
+[General]
+Background="Backgrounds/custom.jpg"
+ScreenWidth="1920"
+ScreenHeight="1080"
+
+# Desfoque: só atrás do formulário (PartialBlur) ou na tela toda (FullBlur)
+PartialBlur="true"
+FullBlur="false"
+BlurRadius="60"
+
+# Posição do formulário: left / center / right
+FormPosition="left"
+
+# Cores no estilo da waybar
+MainColor="#dfe8ec"
+AccentColor="#35e0e8"
+BackgroundColor="#0b1013"
+OverrideLoginButtonTextColor="#0b1013"
+
+Font="JetBrainsMono Nerd Font"
+FontSize="12"
+
+# Formato do relógio
+HourFormat="HH:mm"
+DateFormat="dddd, d 'de' MMMM"
+
+# Já vem com o último usuário que entrou selecionado
+ForceLastUser="true"
+AllowEmptyPassword="false"
+AllowBadUsernames="false"

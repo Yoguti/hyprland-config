@@ -24,5 +24,14 @@ for app in hypr waybar kitty rofi fcitx5; do
   stow --target="$HOME" "$app"
 done
 
+# 4. Tela de login (SDDM + Sugar Candy): fica fora da home, precisa de sudo
+sudo ./sddm/apply.sh
+
+# 5. Wine: Direct3D via Vulkan. No OpenGL (padrão) o emulador do Fightcade
+#    (FBNeo) fica com a tela preta na GTX 1060.
+if command -v wine >/dev/null; then
+  wine reg add 'HKCU\Software\Wine\Direct3D' /v renderer /d vulkan /f
+fi
+
 mkdir -p ~/Pictures/Screenshots ~/Pictures/Wallpapers
 echo "Pronto. Coloque seus wallpapers em ~/Pictures/Wallpapers e reinicie a sessão."

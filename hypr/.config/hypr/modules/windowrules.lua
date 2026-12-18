@@ -65,10 +65,19 @@ hl.window_rule({
     opacity = "0.94 override 0.84 override",
 })
 
--- JOGOS: o ES-DE e os emuladores abrem em tela cheia, em vez de dividir
+-- JOGOS: o ES-DE, os emuladores e o Fightcade abrem em tela cheia, em vez de dividir
 -- a tela com a janela do ES-DE
 hl.window_rule({
     name  = "games-fullscreen",
-    match = { class = "^(es-de|com\\.libretro\\.RetroArch|retroarch)$" },
+    match = { class = "^(es-de|com\\.libretro\\.RetroArch|retroarch|Fightcade)$" },
     fullscreen = true,
+})
+
+-- Emulador do Fightcade (FBNeo pelo Wine): janela flutuante. Forçar tela
+-- cheia pelo Hyprland deixa a imagem deslocada; use Alt+Enter no emulador.
+hl.window_rule({
+    name  = "fightcade-emulator",
+    match = { class = "^(fcadefbneo\\.exe)$" },
+    float = true,
+    center = true,
 })
