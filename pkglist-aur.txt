@@ -15,3 +15,7 @@ visual-studio-code-bin
 wacomtablet
 yay
 sddm-sugar-candy-git
+fightcade2-bin
+pcsx2-latest-bin
+rpcs3-bin
+emulationstation-de

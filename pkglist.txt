@@ -151,3 +151,16 @@ zathura
 zathura-pdf-mupdf
 zip
 zram-generator
+retroarch
+retroarch-assets-ozone
+retroarch-assets-xmb
+libretro-core-info
+libretro-beetle-psx-hw
+libretro-gambatte
+libretro-genesis-plus-gx
+libretro-melonds
+libretro-mgba
+libretro-mupen64plus-next
+libretro-nestopia
+libretro-snes9x
+steam-devices

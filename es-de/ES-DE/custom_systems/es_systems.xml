@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Sistemas próprios do ES-DE -->
+<systemList>
+    <system>
+        <name>fightcade</name>
+        <fullname>Fightcade</fullname>
+        <path>%ROMPATH%/fightcade</path>
+        <extension>.sh</extension>
+        <command label="Fightcade">%EMULATOR_OS-SHELL% %ROM%</command>
+        <platform>arcade</platform>
+        <theme>fightcade</theme>
+    </system>
+</systemList>

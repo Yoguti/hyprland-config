@@ -1,0 +1,10 @@
+<theme>
+   <!-- Esquema "Custom": usa as cores do dark e as artes desta pasta -->
+   <colorScheme name="custom">
+      <variables>
+         <artworkSource>./theme-customizations/artwork</artworkSource>
+         <!-- logos próprios (ex.: fightcade.svg); sem arquivo aqui, usa o logo do tema -->
+         <logoSource>./theme-customizations/logos</logoSource>
+      </variables>
+   </colorScheme>
+</theme>
