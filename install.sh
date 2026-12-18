@@ -17,7 +17,7 @@ fi
 yay -S --needed --noconfirm - < pkglist-aur.txt || echo "Alguns pacotes do AUR falharam; veja acima."
 
 # 3. Configs: cria links simbólicos em ~/.config apontando para este repositório
-for app in hypr waybar kitty rofi; do
+for app in hypr waybar kitty rofi fcitx5; do
   if [ -e "$HOME/.config/$app" ] && [ ! -L "$HOME/.config/$app" ]; then
     mv "$HOME/.config/$app" "$HOME/.config/$app.orig.$(date +%s)"
   fi

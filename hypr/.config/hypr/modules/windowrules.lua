@@ -64,3 +64,11 @@ hl.window_rule({
     match = { class = "^(discord|vesktop|WebCord)$" },
     opacity = "0.94 override 0.84 override",
 })
+
+-- JOGOS: o ES-DE e os emuladores abrem em tela cheia, em vez de dividir
+-- a tela com a janela do ES-DE
+hl.window_rule({
+    name  = "games-fullscreen",
+    match = { class = "^(es-de|com\\.libretro\\.RetroArch|retroarch)$" },
+    fullscreen = true,
+})

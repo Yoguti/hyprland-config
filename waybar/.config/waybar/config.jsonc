@@ -3,13 +3,13 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 24,
+  "height": 30,
   "margin": 0,
   "spacing": 0,
 
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock#date", "clock"],
-  "modules-right": ["custom/nightlight", "custom/weather", "network", "battery"],
+  "modules-right": ["custom/nightlight", "custom/weather", "network", "battery", "custom/switchuser"],
 
   "hyprland/workspaces": {
     "format": "{name}",
@@ -70,6 +70,12 @@
     "max-length": 22,
     "tooltip-format-wifi": "{essid} — {signalStrength}% — {ipaddr}",
     "on-click": "kitty -e nmtui"
+  },
+
+  "custom/switchuser": {
+    "format": "󰀙",
+    "tooltip-format": "Trocar de usuário",
+    "on-click": "~/.config/hypr/scripts/switch-user.sh"
   },
 
   "battery": {

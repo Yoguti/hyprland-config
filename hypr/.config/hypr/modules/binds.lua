@@ -22,6 +22,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.kill()) -- force kill (games that ignore close)
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(browser))
@@ -36,11 +37,11 @@ hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
 -- Switch workspaces with mainMod + [0-9]
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
+-- Move active window to a workspace with mainMod + SHIFT + [0-9] (a tela fica onde está)
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
-    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
 -- Example special workspace (scratchpad)
@@ -98,6 +99,20 @@ hl.bind("Print", hl.dsp.exec_cmd(
 
 -- SUPER + Print: full screen capture straight into Satty
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(
+    'grim - | satty --filename - ' ..
+    '--output-filename ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png ' ..
+    '--copy-command wl-copy --save-after-copy --early-exit'
+))
+
+-- Para teclados sem a tecla Print:
+-- SUPER + Insert: seleciona uma área (igual ao Print)
+-- SUPER + SHIFT + Insert: tela inteira (igual ao SUPER + Print)
+hl.bind(mainMod .. " + Insert", hl.dsp.exec_cmd(
+    'grimblast --freeze save area - | satty --filename - ' ..
+    '--output-filename ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png ' ..
+    '--copy-command wl-copy --save-after-copy --early-exit'
+))
+hl.bind(mainMod .. " + SHIFT + Insert", hl.dsp.exec_cmd(
     'grim - | satty --filename - ' ..
     '--output-filename ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png ' ..
     '--copy-command wl-copy --save-after-copy --early-exit'

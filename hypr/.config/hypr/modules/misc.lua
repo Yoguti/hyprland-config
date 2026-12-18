@@ -152,3 +152,13 @@ hl.config({
         disable_hyprland_logo   = true,
     },
 })
+
+-- Programas abrem no workspace onde foram iniciados, mesmo se você trocar
+-- de workspace enquanto carregam. 2 = vale para todas as janelas do
+-- programa (o Discord abre primeiro a janelinha de update e só depois a
+-- principal; com 1 só a janelinha ficava no lugar certo).
+hl.config({
+    misc = {
+        initial_workspace_tracking = 2,
+    },
+})
